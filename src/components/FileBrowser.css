@@ -1,0 +1,209 @@
+.file-browser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e1e1e;
+  border-right: 1px solid #3c3c3c;
+  min-width: 0;
+}
+
+.browser-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #252526;
+  border-bottom: 1px solid #3c3c3c;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.browser-icon {
+  width: 14px;
+  height: 14px;
+  filter: invert(1);
+  flex-shrink: 0;
+}
+
+.header-icon {
+  width: 14px;
+  height: 14px;
+  filter: invert(1);
+  flex-shrink: 0;
+}
+
+.tree-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.file-icon {
+  width: 16px;
+  height: 16px;
+  filter: invert(1);
+  flex-shrink: 0;
+}
+
+.browser-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: #d4d4d4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-count {
+  margin-left: auto;
+  font-size: 10px;
+  color: #6d6d6d;
+  background: #3c3c3c;
+  padding: 2px 6px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.download-btn {
+  margin-left: 8px;
+  background: transparent;
+  border: none;
+  color: #6d6d6d;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.download-btn:hover {
+  background: #4ec9b0;
+  color: #fff;
+}
+
+.clear-btn {
+  margin-left: 4px;
+  background: transparent;
+  border: none;
+  color: #6d6d6d;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.clear-btn:hover {
+  background: #c75c5c;
+  color: #fff;
+}
+
+.browser-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #6d6d6d;
+}
+
+.empty-icon {
+  width: 48px;
+  height: 48px;
+  filter: invert(1);
+  opacity: 0.5;
+  margin-bottom: 16px;
+}
+
+.browser-empty p {
+  margin: 4px 0;
+  font-size: 13px;
+}
+
+.empty-hint {
+  font-size: 11px !important;
+  color: #5a5a5a !important;
+}
+
+.browser-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.tree-node:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tree-node.selected {
+  background: rgba(79, 140, 201, 0.25);
+}
+
+.tree-node.selected .tree-name {
+  color: #9cdcfe;
+}
+
+.tree-icon {
+  font-size: 14px;
+  width: 16px;
+  text-align: center;
+}
+
+.tree-name {
+  flex: 1;
+  font-size: 12px;
+  color: #d4d4d4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-arrow {
+  font-size: 8px;
+  color: #6d6d6d;
+  width: 12px;
+  text-align: center;
+}
+
+.tree-children {
+  overflow: hidden;
+}
+
+.directory > .tree-name {
+  font-weight: 500;
+}
+
+.file > .tree-name {
+  font-weight: normal;
+}
+
+.browser-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.browser-content::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.browser-content::-webkit-scrollbar-thumb {
+  background: #3c3c3c;
+  border-radius: 4px;
+}
+
+.browser-content::-webkit-scrollbar-thumb:hover {
+  background: #4c4c4c;
+}

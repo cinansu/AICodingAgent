@@ -1,0 +1,262 @@
+.project-explorer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.project-explorer {
+  background: #1e1e1e;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 1000px;
+  height: 80%;
+  max-height: 600px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.explorer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #3d3d3d;
+}
+
+.explorer-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.title-icon {
+  width: 20px;
+  height: 20px;
+  filter: invert(1);
+}
+
+.action-icon {
+  width: 14px;
+  height: 14px;
+  filter: invert(1);
+  margin-right: 6px;
+}
+
+.explorer-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.action-btn.download-all {
+  background: #4ec9b0;
+  color: #1e1e1e;
+}
+
+.action-btn.download-all:hover {
+  background: #3db8a0;
+}
+
+.action-btn.close {
+  background: #3d3d3d;
+  color: #a0a0a0;
+  padding: 8px 12px;
+}
+
+.action-btn.close:hover {
+  background: #c75c5c;
+  color: #fff;
+}
+
+.explorer-body {
+  display: flex;
+  height: calc(100% - 100px);
+}
+
+.file-tree {
+  flex: 1;
+  padding: 16px;
+  border-right: 1px solid #3d3d3d;
+  overflow-y: auto;
+}
+
+.tree-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #a0a0a0;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #3d3d3d;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.tree-node:hover {
+  background: #3d3d3d;
+}
+
+.tree-node.directory {
+  font-weight: 500;
+}
+
+.tree-node.file {
+  font-size: 13px;
+  color: #d4d4d4;
+}
+
+.tree-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.file-icon {
+  width: 16px;
+  height: 16px;
+  filter: invert(1);
+}
+
+.tree-name {
+  flex: 1;
+  font-size: 13px;
+  color: #e0e0e0;
+}
+
+.tree-arrow {
+  font-size: 10px;
+  color: #6d6d6d;
+  transition: transform 0.2s;
+}
+
+.tree-children {
+  overflow: hidden;
+}
+
+.file-preview {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #3d3d3d;
+  margin-bottom: 12px;
+}
+
+.preview-icon {
+  width: 16px;
+  height: 16px;
+  filter: invert(1);
+}
+
+.preview-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: #e0e0e0;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.preview-download {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #3d5afe;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+.preview-download:hover {
+  background: #2f4ae8;
+}
+
+.preview-content {
+  flex: 1;
+  margin: 0;
+  padding: 12px;
+  background: #2d2d2d;
+  border-radius: 8px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+  color: #d4d4d4;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-y: auto;
+}
+
+.preview-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6d6d6d;
+}
+
+.empty-icon {
+  width: 48px;
+  height: 48px;
+  filter: invert(1);
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.preview-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.explorer-footer {
+  padding: 12px 20px;
+  background: #2d2d2d;
+  border-top: 1px solid #3d3d3d;
+}
+
+.footer-info {
+  font-size: 12px;
+  color: #6d6d6d;
+}

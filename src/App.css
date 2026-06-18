@@ -1,0 +1,160 @@
+.app {
+  display: flex;
+  width: 100%;
+  min-width: 600px;
+  height: 100%;
+  min-height: 400px;
+  background: #1e1e1e;
+  overflow: hidden;
+  position: relative;
+}
+
+.file-browser-panel {
+  height: 100%;
+  flex-shrink: 0;
+  background: #1e1e1e;
+  overflow: hidden;
+  transition: width 0.05s ease-out;
+}
+
+.panel-resizer {
+  width: 4px;
+  height: 100%;
+  background: transparent;
+  cursor: col-resize;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.panel-resizer:hover,
+.panel-resizer.dragging {
+  background: #4ec9b0;
+}
+
+.panel-resizer::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 0;
+  bottom: 0;
+}
+
+.main-panel {
+  flex: 1;
+  min-width: 200px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #3d3d3d;
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #a0a0a0;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tab-icon {
+  width: 16px;
+  height: 16px;
+  filter: invert(1);
+}
+
+.tab-btn:hover {
+  background: #3d3d3d;
+  color: #e0e0e0;
+}
+
+.tab-btn.active {
+  background: #3d3d3d;
+  color: #4ec9b0;
+}
+
+.panel-content {
+  flex: 1;
+  overflow: hidden;
+  min-height: 200px;
+}
+
+.chat-panel {
+  width: 350px;
+  min-width: 300px;
+  max-width: 500px;
+  height: 100%;
+  background: #1e1e1e;
+  border-left: 1px solid #3d3d3d;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.error-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #2d2d2d 0%, #1e1e1e 100%);
+  color: #e0e0e0;
+  text-align: center;
+}
+
+.error-fallback h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.error-fallback .error-icon {
+  width: 32px;
+  height: 32px;
+  filter: invert(1);
+}
+
+.error-fallback p {
+  font-size: 16px;
+  margin-bottom: 24px;
+  opacity: 0.7;
+}
+
+.refresh-btn {
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1e1e1e;
+  background: #4ec9b0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.refresh-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(78, 201, 176, 0.3);
+}

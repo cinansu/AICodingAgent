@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <script>
+    function crc32(data) {
+      let crc = 0xFFFFFFFF;
+      const table = [];
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let j = 0; j < 8; j++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[i] = c;
+      }
+      for (let i = 0; i < data.length; i++) {
+        crc = table[(crc ^ data[i]) & 0xFF] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function stringToUtf8(str) {
+      const encoder = new TextEncoder();
+      return encoder.encode(str);
+    }
+
+    function generateProjectZip(project) {
+      const allData = [];
+      const localFileHeaders = [];
+
+      project.files.forEach(file => {
+        const fileName = stringToUtf8(file.path);
+        const fileContent = stringToUtf8(file.content);
+        const crc = crc32(fileContent);
+        const fileSize = fileContent.length;
+
+        localFileHeaders.push({
+          offset: allData.length,
+          fileName: file.path,
+          content: fileContent
+        });
+
+        const localHeader = [];
+        localHeader.push(0x50, 0x4B, 0x03, 0x04);
+        localHeader.push(0x14, 0x00);
+        localHeader.push(0x00, 0x00);
+        localHeader.push(0x00, 0x00);
+        localHeader.push(0x00, 0x00);
+        localHeader.push(0x00, 0x00);
+        localHeader.push((crc & 0xFF), ((crc >> 8) & 0xFF), ((crc >> 16) & 0xFF), ((crc >> 24) & 0xFF));
+        localHeader.push((fileSize & 0xFF), ((fileSize >> 8) & 0xFF), ((fileSize >> 16) & 0xFF), ((fileSize >> 24) & 0xFF));
+        localHeader.push((fileSize & 0xFF), ((fileSize >> 8) & 0xFF), ((fileSize >> 16) & 0xFF), ((fileSize >> 24) & 0xFF));
+        localHeader.push((fileName.length & 0xFF), ((fileName.length >> 8) & 0xFF));
+        localHeader.push(0x00, 0x00);
+
+        allData.push(...localHeader);
+        allData.push(...fileName);
+        allData.push(...fileContent);
+      });
+
+      const cdOffset = allData.length;
+      let cdSize = 0;
+
+      localFileHeaders.forEach((fileInfo) => {
+        const fileName = stringToUtf8(fileInfo.fileName);
+        const crc = crc32(fileInfo.content);
+        const fileSize = fileInfo.content.length;
+        const headerLength = 46 + fileName.length;
+        cdSize += headerLength;
+
+        const centralHeader = [];
+        centralHeader.push(0x50, 0x4B, 0x01, 0x02);
+        centralHeader.push(0x14, 0x00);
+        centralHeader.push(0x14, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push((crc & 0xFF), ((crc >> 8) & 0xFF), ((crc >> 16) & 0xFF), ((crc >> 24) & 0xFF));
+        centralHeader.push((fileSize & 0xFF), ((fileSize >> 8) & 0xFF), ((fileSize >> 16) & 0xFF), ((fileSize >> 24) & 0xFF));
+        centralHeader.push((fileSize & 0xFF), ((fileSize >> 8) & 0xFF), ((fileSize >> 16) & 0xFF), ((fileSize >> 24) & 0xFF));
+        centralHeader.push((fileName.length & 0xFF), ((fileName.length >> 8) & 0xFF));
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push(0x00, 0x00);
+        centralHeader.push((fileInfo.offset & 0xFF), ((fileInfo.offset >> 8) & 0xFF), ((fileInfo.offset >> 16) & 0xFF), ((fileInfo.offset >> 24) & 0xFF));
+
+        allData.push(...centralHeader);
+        allData.push(...fileName);
+      });
+
+      const endOfCentralDir = [];
+      endOfCentralDir.push(0x50, 0x4B, 0x05, 0x06);
+      endOfCentralDir.push(0x00, 0x00);
+      endOfCentralDir.push(0x00, 0x00);
+      endOfCentralDir.push((project.files.length & 0xFF), ((project.files.length >> 8) & 0xFF));
+      endOfCentralDir.push((project.files.length & 0xFF), ((project.files.length >> 8) & 0xFF));
+      endOfCentralDir.push((cdSize & 0xFF), ((cdSize >> 8) & 0xFF), ((cdSize >> 16) & 0xFF), ((cdSize >> 24) & 0xFF));
+      endOfCentralDir.push((cdOffset & 0xFF), ((cdOffset >> 8) & 0xFF), ((cdOffset >> 16) & 0xFF), ((cdOffset >> 24) & 0xFF));
+      endOfCentralDir.push(0x00, 0x00);
+
+      allData.push(...endOfCentralDir);
+      const result = new Uint8Array(allData);
+      return new Blob([result], { type: 'application/zip' });
+    }
+
+    function downloadProject(project) {
+      const zipBlob = generateProjectZip(project);
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${project.name}.zip`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    const testProject = {
+      name: 'test-project',
+      description: 'Test project',
+      files: [
+        { path: 'README.md', content: '# Test Project\n\nThis is a test.' },
+        { path: 'src/main.py', content: 'print("Hello, World!")' }
+      ]
+    };
+
+    function test() {
+      downloadProject(testProject);
+      alert('ZIP 文件已下载！请尝试解压验证。');
+    }
+  </script>
+  <button onclick="test()">测试 ZIP 下载</button>
+</body>
+</html>

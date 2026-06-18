@@ -1,0 +1,195 @@
+{
+  "name": "ai-code-agent",
+  "displayName": "AI Code Agent",
+  "description": "AI-powered code generation, analysis, and project scaffolding tool",
+  "version": "1.0.6",
+  "publisher": "ai-code-agent",
+  "bin": {
+    "agent": "./out/cli/index.js"
+  },
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "ai",
+    "code generation",
+    "deepseek",
+    "gpt",
+    "assistant",
+    "project scaffold"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:aiCodeAgent.openChat",
+    "onCommand:aiCodeAgent.generateProject",
+    "onCommand:aiCodeAgent.analyzeCode",
+    "onView:aiCodeAgentView",
+    "onWebviewPanel:aiCodeAgentChat"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiCodeAgent.openChat",
+        "title": "AI Code Agent: Open Chat",
+        "category": "AI Code Agent",
+        "icon": "$(copilot)"
+      },
+      {
+        "command": "aiCodeAgent.generateProject",
+        "title": "AI Code Agent: Generate Project",
+        "category": "AI Code Agent",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "aiCodeAgent.analyzeCode",
+        "title": "AI Code Agent: Analyze Current File",
+        "category": "AI Code Agent",
+        "icon": "$(search)"
+      },
+      {
+        "command": "aiCodeAgent.runCode",
+        "title": "AI Code Agent: Run Current File",
+        "category": "AI Code Agent",
+        "icon": "$(play)"
+      },
+      {
+        "command": "aiCodeAgent.chatWithSelection",
+        "title": "AI Code Agent: Chat with Selection",
+        "category": "AI Code Agent",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "aiCodeAgent.insertCode",
+        "title": "AI Code Agent: Insert Generated Code",
+        "category": "AI Code Agent"
+      },
+      {
+        "command": "aiCodeAgent.downloadProject",
+        "title": "AI Code Agent: Download Project",
+        "category": "AI Code Agent",
+        "icon": "$(download)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiCodeAgentSidebar",
+          "title": "AI Code Agent",
+          "icon": "media/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiCodeAgentSidebar": [
+        {
+          "id": "aiCodeAgentView",
+          "name": "AI Code Agent",
+          "type": "webview",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorTextFocus",
+          "command": "aiCodeAgent.chatWithSelection",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "aiCodeAgent.openChat",
+          "when": "true"
+        },
+        {
+          "command": "aiCodeAgent.generateProject",
+          "when": "true"
+        },
+        {
+          "command": "aiCodeAgent.analyzeCode",
+          "when": "editorTextFocus"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "aiCodeAgent.openChat",
+          "when": "view == aiCodeAgentView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Code Agent",
+      "properties": {
+        "aiCodeAgent.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "DeepSeek API Key for code generation"
+        },
+        "aiCodeAgent.model": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "description": "Model to use for AI generation"
+        },
+        "aiCodeAgent.maxTokens": {
+          "type": "number",
+          "default": 2048,
+          "description": "Maximum tokens for AI response"
+        },
+        "aiCodeAgent.temperature": {
+          "type": "number",
+          "default": 0.7,
+          "description": "Temperature for AI generation (0-1)"
+        },
+        "aiCodeAgent.codeRunnerUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "Backend URL for code execution"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "aiCodeAgent.openChat",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorTextFocus",
+        "description": "Open AI Code Agent chat"
+      },
+      {
+        "command": "aiCodeAgent.analyzeCode",
+        "key": "ctrl+shift+b",
+        "mac": "cmd+shift+b",
+        "when": "editorTextFocus",
+        "description": "Analyze current file"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node ./out/test/runTest.js",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/axios": "^0.9.36",
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.120.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@vscode/vsce": "^3.9.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "axios": "^1.17.0"
+  }
+}
